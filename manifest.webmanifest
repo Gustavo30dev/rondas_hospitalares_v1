@@ -1,0 +1,9 @@
+{
+  "name": "Rondas Hospitalares",
+  "short_name": "Rondas",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6f9",
+  "theme_color": "#123b5d",
+  "description": "Aplicação local para inspeções e rondas hospitalares."
+}

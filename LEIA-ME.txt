@@ -1,0 +1,31 @@
+# Rondas Hospitalares — versão 1.0
+
+## Conteúdo
+- `index.html`: aplicação completa.
+- `manifest.webmanifest`: configuração para instalação como PWA.
+- `sw.js`: cache para funcionamento offline após a primeira carga em hospedagem compatível.
+
+## Como testar no computador
+1. Extraia o ZIP.
+2. Abra `index.html` em um navegador moderno.
+3. Crie uma ronda de teste, salve e confira o histórico.
+4. Para gerar o relatório, abra uma ronda e use **Imprimir / Salvar PDF**.
+
+## Como usar no celular
+Para instalar como PWA e habilitar o cache offline, publique a pasta em um endereço HTTPS aprovado pela empresa ou use um servidor local/ambiente de teste. Abra o endereço no navegador do celular e escolha "Adicionar à tela inicial" / "Instalar aplicativo".
+A abertura direta do arquivo HTML permite testar a interface, mas não habilita instalação PWA nem service worker.
+
+## Armazenamento e privacidade
+- Os dados e fotos ficam no IndexedDB do navegador/aparelho.
+- Não há sincronização automática entre aparelhos.
+- Exporte backups JSON regularmente em **Histórico > Backup e restauração**.
+- O backup contém os dados das rondas e as fotografias em formato codificado; mantenha-o em local seguro.
+- Não fotografe pacientes, prontuários, telas com dados pessoais ou outras informações sensíveis.
+- Esta versão é um protótipo funcional inicial, não integrado ao sistema oficial de OS da empresa.
+
+## Observações da versão 1
+- Rondas estruturais e de serviços são independentes.
+- As 12 unidades estão cadastradas na ordem solicitada.
+- Setor: Assistencial ou Administrativo; nome da área é campo livre.
+- Prestadores e critérios seguem o checklist fornecido, com opções configuráveis.
+- A OS é registrada manualmente; a aplicação não abre OS no sistema corporativo.

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123b5d">
+<title>Rondas Hospitalares</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#123b5d;--blue:#1769aa;--bg:#f3f6f9;--ink:#182635;--muted:#64748b;--line:#dce4ec;--green:#16834a;--red:#c43d3d;--amber:#a56a00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--navy);color:white;padding:18px 16px 16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
+header .brand{font-size:19px;font-weight:750;letter-spacing:.2px}header small{opacity:.8}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}.screen{display:none}.screen.active{display:block}
+h1{font-size:22px;margin:8px 0 4px}h2{font-size:18px;margin:18px 0 10px}p.sub{color:var(--muted);margin:0 0 16px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;box-shadow:0 2px 7px #172b3a08}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{min-height:126px;text-align:left;border:1px solid var(--line);background:white;border-radius:16px;padding:16px;color:var(--ink)}
+.tile b{display:block;font-size:16px;margin:10px 0 4px}.tile span{font-size:13px;color:var(--muted)}
+.icon{font-size:25px}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}
+input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:78px;resize:vertical}
+button,.btn{border:0;border-radius:11px;background:var(--blue);color:white;padding:12px 15px;font:650 14px system-ui;cursor:pointer}
+button.secondary{background:#e8eef4;color:var(--navy)}button.danger{background:#fff0f0;color:var(--red);border:1px solid #f1caca}
+button:disabled{opacity:.5}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:6}
+.nav button{background:transparent;color:var(--muted);padding:6px 10px;font-size:12px}.nav button.active{color:var(--blue);font-weight:800}
+.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.item{border:1px solid var(--line);border-radius:13px;padding:12px;margin:10px 0;background:#fff}
+.itemhead{font-weight:700;margin-bottom:8px}.status{display:flex;gap:7px;flex-wrap:wrap}
+.status label{margin:0;display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;font-weight:600}
+.status input{width:auto;margin:0;accent-color:var(--blue)}
+.item textarea{margin-top:8px;min-height:58px}
+.photo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.thumb{width:76px;height:76px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+.badge{display:inline-block;border-radius:30px;padding:3px 9px;font-size:11px;font-weight:750;background:#e8eef4;color:var(--navy)}
+.badge.red{background:#fde8e8;color:#a12626}.badge.green{background:#e3f5e9;color:#116b3a}
+.record{display:flex;justify-content:space-between;gap:10px;align-items:center}.record p{margin:4px 0;color:var(--muted);font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:28px 12px}
+.help{background:#fff8e7;border:1px solid #f1dfae;padding:11px;border-radius:11px;font-size:13px;color:#765100}
+.small{font-size:12px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(min-width:600px){main{padding-top:24px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media print{header,.nav,.no-print{display:none!important}body{background:white;font-size:11px}main{max-width:none;padding:0}.screen{display:none!important}#reportView{display:block!important}.card{box-shadow:none;break-inside:avoid;border:1px solid #bbb}.report-photo{max-width:170px;max-height:140px;object-fit:contain}.report-title{text-align:center}button{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand">✓ Rondas Hospitalares</div><small>Inspeções, conformidade e registros de ocorrências</small></header>
+<main>
+<section id="home" class="screen active">
+<h1>Painel inicial</h1><p class="sub">Escolha o tipo de ronda que deseja realizar.</p>
+<div class="grid">
+<button class="tile" onclick="startRound('Estrutural')"><span class="icon">🏥</span><b>Ronda estrutural</b><span>Instalações, mobiliário, equipamentos e conservação.</span></button>
+<button class="tile" onclick="startRound('Serviços')"><span class="icon">🧹</span><b>Ronda de serviços</b><span>Avaliação de fornecedores e qualidade dos serviços.</span></button>
+</div>
+<div class="card"><b>Resumo neste aparelho</b><div id="summary" class="small">Carregando...</div></div>
+<div class="help">Os registros ficam armazenados neste navegador/aparelho. Faça backups regularmente. Para uso corporativo compartilhado, será necessária uma etapa futura com servidor aprovado pela TI.</div>
+</section>
+
+<section id="formView" class="screen">
+<div class="actions no-print"><button class="secondary" onclick="show('home')">← Voltar</button></div>
+<h1 id="formTitle">Nova ronda</h1><p class="sub">Preencha a identificação e registre cada avaliação.</p>
+<div class="card">
+<div class="fieldrow">
+<div><label>Unidade</label><select id="unit"></select></div>
+<div><label>Setor</label><select id="sector"><option>Assistencial</option><option>Administrativo</option></select></div>
+</div>
+<label>Nome da área</label><input id="area" placeholder="Ex.: Pronto atendimento, recepção, sala de medicação">
+<div class="fieldrow">
+<div><label>Responsável pela ronda</label><input id="responsible" placeholder="Nome completo"></div>
+<div><label>Data da inspeção</label><input id="date" type="date"></div>
+</div>
+<label>Observações gerais</label><textarea id="generalNotes" placeholder="Informações gerais da inspeção..."></textarea>
+</div>
+<div id="assessmentArea"></div>
+<div class="actions no-print">
+<button onclick="saveRound()">Salvar ronda</button>
+<button class="secondary" onclick="show('history')">Ver histórico</button>
+</div>
+<p class="small">Dica: marque N/A quando o item não se aplicar. Em cada não conformidade, descreva o problema e registre a OS quando ela for aberta.</p>
+</section>
+
+<section id="history" class="screen">
+<h1>Histórico de rondas</h1><p class="sub">Inspeções salvas neste aparelho.</p>
+<div id="historyList"></div>
+<div class="card no-print"><b>Backup e restauração</b><p class="small">Exporte seus registros para um arquivo JSON e guarde-o em local seguro. Para recuperar, importe esse arquivo neste aparelho.</p>
+<div class="actions"><button onclick="exportBackup()">Exportar backup</button><label class="btn secondary" style="display:inline-block;margin:0">Importar backup<input type="file" accept="application/json" id="importFile" hidden onchange="importBackup(event)"></label></div></div>
+</section>
+
+<section id="reportView" class="screen">
+<div class="actions no-print"><button class="secondary" onclick="show('history')">← Histórico</button><button onclick="window.print()">Imprimir / Salvar PDF</button></div>
+<div id="reportContent"></div>
+</section>
+</main>
+<nav class="nav no-print">
+<button id="nav-home" class="active" onclick="show('home')">⌂<br>Início</button>
+<button id="nav-history" onclick="show('history')">▤<br>Histórico</button>
+</nav>
+<script>
+const UNITS=["Hospital Santos Dumont","PA Vilaça","PA Jacareí","PA Caraguatatuba","Laboratório Jacareí","Laboratório Analítica","Laboratório Tivoli","Laboratório Caraguatatuba","Laboratório Vilaça","NAIS/CEM","SEDE ADM","Ubatuba"];
+const STRUCTURAL=["Porta","Batente","Mesa","Forro","Televisão","Telefone","Cadeiras","Móveis","Sofá / Poltrona","Ar-condicionado","Dispensers","Assento sanitário","Limpeza em geral","Higienização do frigobar","Cortinas / banheiros","Travesseiros","Paredes e pintura","Buracos / rachaduras","Lâmpadas e iluminação","Tomadas e interruptores","Longarinas","Porta-copos","Torneiras e pias","Outros"];
+const PROVIDERS=["MILCLEAN — Higienização","GRSA — Alimentação","Segurança — empresa a definir","VALLTECH — Controle de acesso","VIA PARK — Controladores de acesso","SERVBOY — Transporte biológico","ELIS — Lavanderia","Jardinagem — empresa a definir","Outro prestador"];
+const CRITERIA=["Qualidade do serviço","Tempo de atendimento","Postura e atendimento da equipe","Cumprimento de processos e rotinas","Segurança e conformidade","Comunicação com a equipe interna"];
+let currentType="Estrutural", currentId=null, currentEntries=[];
+const $=id=>document.getElementById(id);
+function db(){return new Promise((resolve,reject)=>{let r=indexedDB.open("RondasHospitalaresDB",1);r.onupgradeneeded=()=>r.result.createObjectStore("rounds",{keyPath:"id"});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function allRounds(){let d=await db();return new Promise((res,rej)=>{let r=d.transaction("rounds").objectStore("rounds").getAll();r.onsuccess=()=>res(r.result.sort((a,b)=>b.updatedAt-a.updatedAt));r.onerror=()=>rej(r.error)})}
+async function putRound(obj){let d=await db();return new Promise((res,rej)=>{let r=d.transaction("rounds","readwrite").objectStore("rounds").put(obj);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+async function deleteRound(id){let d=await db();return new Promise((res,rej)=>{let r=d.transaction("rounds","readwrite").objectStore("rounds").delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");$("nav-home").classList.toggle("active",id==="home");$("nav-history").classList.toggle("active",id==="history");if(id==="history")renderHistory();if(id==="home")renderSummary();window.scrollTo(0,0)}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function startRound(type){currentType=type;currentId=null;currentEntries=[];$("formTitle").textContent="Nova ronda "+(type==="Estrutural"?"estrutural":"de serviços");$("unit").innerHTML=UNITS.map(x=>`<option>${escapeHtml(x)}</option>`).join("");$("sector").value="Assistencial";$("area").value="";$("responsible").value="";$("date").value=new Date().toISOString().slice(0,10);$("generalNotes").value="";renderAssessment();show("formView")}
+function renderAssessment(){
+ let html="";
+ if(currentType==="Estrutural"){
+  html="<h2>Itens de avaliação estrutural</h2><p class='small'>Os 16 itens do checklist original foram mantidos e ampliados com itens estruturais adicionais.</p>";
+  STRUCTURAL.forEach((name,i)=>html+=entryCard("s"+i,name));
+ }else{
+  html="<h2>Prestadores e critérios de avaliação</h2><p class='small'>Selecione os prestadores avaliados. Cada um possui os seis critérios do checklist atual.</p>";
+  PROVIDERS.forEach((provider,i)=>{html+=`<div class="card"><label style="display:flex;gap:8px;align-items:center;font-size:15px"><input type="checkbox" id="provider${i}" onchange="toggleProvider(${i})" style="width:auto"> ${escapeHtml(provider)}</label><div id="providerArea${i}"></div></div>`});
+ }
+ $("assessmentArea").innerHTML=html;
+}
+function entryCard(id,name){let e=currentEntries.find(x=>x.id===id)||{};return `<div class="item" data-entry="${id}"><div class="itemhead">${escapeHtml(name)}</div>${statusOptions(id,e.status)}<label>Descrição / observação</label><textarea data-note="${id}" placeholder="Descreva o que foi observado...">${escapeHtml(e.note||"")}</textarea>${nonconformityFields(id,e)}<div class="photo"><label class="btn secondary">📷 Adicionar foto<input type="file" accept="image/*" capture="environment" multiple hidden onchange="addPhotos('${id}',this.files)"></label><span class="small" id="photoCount${id}">${(e.photos||[]).length} foto(s)</span></div><div id="thumbs${id}">${(e.photos||[]).map((p,j)=>`<img class="thumb" src="${p}" alt="Foto ${j+1}">`).join("")}</div></div>`}
+function statusOptions(id,val){return `<div class="status"><label><input type="radio" name="st${id}" value="C" ${val==="C"?"checked":""} onchange="statusChanged('${id}','C')"> Conforme</label><label><input type="radio" name="st${id}" value="N" ${val==="N"?"checked":""} onchange="statusChanged('${id}','N')"> Não conforme</label><label><input type="radio" name="st${id}" value="NA" ${val==="NA"?"checked":""} onchange="statusChanged('${id}','NA')"> N/A</label></div>`}
+function nonconformityFields(id,e){return `<div id="extra${id}" style="${e.status==="N"?"":"display:none"}"><label>Encaminhamento</label><select data-dest="${id}"><option>Manutenção / Engenharia Hospitalar</option><option>Gestor do contrato</option><option>Outro setor responsável</option><option>Acompanhar / sem encaminhamento definido</option></select><label>Número da ordem de serviço (se aberta)</label><input data-os="${id}" placeholder="Informe o número da OS" value="${escapeHtml(e.os||"")}"></div>`}
+function statusChanged(id,status){let old=currentEntries.find(x=>x.id===id)||{id};old.status=status;currentEntries=currentEntries.filter(x=>x.id!==id);currentEntries.push(old);let extra=$("extra"+id);if(extra)extra.style.display=status==="N"?"block":"none"}
+function toggleProvider(i){let area=$("providerArea"+i);if($("provider"+i).checked){area.innerHTML=CRITERIA.map((c,j)=>entryCard("p"+i+"c"+j,c)).join("")}else area.innerHTML=""}
+async function addPhotos(id,files){let entry=currentEntries.find(x=>x.id===id)||{id};entry.photos=entry.photos||[];for(const f of files){if(!f.type.startsWith("image/"))continue;let data=await new Promise(resolve=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(f)});entry.photos.push(data)}currentEntries=currentEntries.filter(x=>x.id!==id);currentEntries.push(entry);$("photoCount"+id).textContent=entry.photos.length+" foto(s)";$("thumbs"+id).innerHTML=entry.photos.map((p,j)=>`<img class="thumb" src="${p}" alt="Foto ${j+1}">`).join("")}
+function collectEntries(){
+ let map=new Map(currentEntries.map(x=>[x.id,x]));
+ document.querySelectorAll("[data-entry]").forEach(card=>{let id=card.dataset.entry,e=map.get(id)||{id};let st=card.querySelector('input[type=radio]:checked');if(st)e.status=st.value;let note=card.querySelector("[data-note]");if(note)e.note=note.value;let os=card.querySelector("[data-os]");if(os)e.os=os.value;let dest=card.querySelector("[data-dest]");if(dest)e.destination=dest.value;map.set(id,e)});
+ return [...map.values()].filter(e=>e.status||e.note||(e.photos||[]).length||e.os);
+}
+async function saveRound(){
+ let responsible=$("responsible").value.trim();if(!responsible){alert("Informe o responsável pela ronda.");$("responsible").focus();return}
+ let entries=collectEntries();if(!entries.length){alert("Registre pelo menos um item avaliado.");return}
+ let selectedProviders=currentType==="Serviços"?PROVIDERS.filter((p,i)=>$("provider"+i)?.checked):[];
+ let obj={id:currentId||crypto.randomUUID(),type:currentType,unit:$("unit").value,sector:$("sector").value,area:$("area").value.trim(),responsible,date:$("date").value,generalNotes:$("generalNotes").value,providers:selectedProviders,entries,updatedAt:Date.now()};
+ await putRound(obj);currentId=obj.id;alert("Ronda salva neste aparelho.");show("history");
+}
+function countStatus(r,s){return r.entries.filter(e=>e.status===s).length}
+async function renderSummary(){let a=await allRounds();$("summary").textContent=`${a.length} ronda(s) salva(s) · ${a.reduce((n,r)=>n+countStatus(r,"N"),0)} não conformidade(s) registrada(s).`}
+async function renderHistory(){let a=await allRounds();$("historyList").innerHTML=a.length?a.map(r=>`<div class="card"><div class="record"><div><b>${escapeHtml(r.type)} · ${escapeHtml(r.unit)}</b><p>${escapeHtml(r.date)} · ${escapeHtml(r.sector)} · ${escapeHtml(r.area||"Área não informada")}</p><span class="badge">${r.entries.length} registro(s)</span> <span class="badge red">${countStatus(r,"N")} NC</span></div></div><div class="actions"><button onclick="openReport('${r.id}')">Ver relatório</button><button class="secondary" onclick="editRound('${r.id}')">Editar</button><button class="danger" onclick="removeRound('${r.id}')">Excluir</button></div></div>`).join(""):'<div class="card empty">Nenhuma ronda salva ainda.</div>'}
+async function removeRound(id){if(confirm("Excluir esta ronda permanentemente deste aparelho?")){await deleteRound(id);renderHistory()}}
+async function editRound(id){let r=(await allRounds()).find(x=>x.id===id);if(!r)return;currentId=r.id;currentType=r.type;currentEntries=r.entries||[];$("formTitle").textContent="Editar ronda "+r.type.toLowerCase();$("unit").innerHTML=UNITS.map(x=>`<option>${escapeHtml(x)}</option>`).join("");$("unit").value=r.unit;$("sector").value=r.sector;$("area").value=r.area;$("responsible").value=r.responsible;$("date").value=r.date;$("generalNotes").value=r.generalNotes||"";renderAssessment();if(r.type==="Estrutural"){ $("assessmentArea").innerHTML="<h2>Itens de avaliação estrutural</h2>"+STRUCTURAL.map((n,i)=>entryCard("s"+i,n)).join("")}else{PROVIDERS.forEach((p,i)=>{let selected=(r.providers||[]).includes(p);$("provider"+i).checked=selected;if(selected)toggleProvider(i)})}show("formView")}
+function labelFor(r,e){if(r.type==="Estrutural"){let i=Number(e.id.slice(1));return STRUCTURAL[i]||e.id}let m=e.id.match(/^p(\d+)c(\d+)$/);return m?PROVIDERS[+m[1]]+" — "+CRITERIA[+m[2]]:e.id}
+async function openReport(id){let r=(await allRounds()).find(x=>x.id===id);if(!r)return;let rows=r.entries.map(e=>`<div class="card"><b>${escapeHtml(labelFor(r,e))}</b><p><span class="badge ${e.status==="N"?"red":e.status==="C"?"green":""}">${e.status==="C"?"Conforme":e.status==="N"?"Não conforme":e.status==="NA"?"Não se aplica":"Sem classificação"}</span></p>${e.note?`<p><b>Observação:</b> ${escapeHtml(e.note)}</p>`:""}${e.status==="N"?`<p><b>Encaminhamento:</b> ${escapeHtml(e.destination||"Não informado")}</p><p><b>OS:</b> ${escapeHtml(e.os||"Não informada")}</p>`:""}${(e.photos||[]).map(p=>`<img class="report-photo" src="${p}">`).join(" ")}</div>`).join("");
+ $("reportContent").innerHTML=`<div class="report-title"><h1>RELATÓRIO DE RONDA HOSPITALAR</h1><h2>${escapeHtml(r.type.toUpperCase())}</h2></div><div class="card"><b>Unidade:</b> ${escapeHtml(r.unit)}<br><b>Setor:</b> ${escapeHtml(r.sector)}<br><b>Área:</b> ${escapeHtml(r.area||"Não informada")}<br><b>Responsável:</b> ${escapeHtml(r.responsible)}<br><b>Data:</b> ${escapeHtml(r.date)}<br>${r.type==="Serviços"?`<b>Prestadores avaliados:</b> ${escapeHtml((r.providers||[]).join(", "))}`:""}</div><div class="card"><b>Resumo</b><p>Conformes: ${countStatus(r,"C")} · Não conformes: ${countStatus(r,"N")} · N/A: ${countStatus(r,"NA")}</p><b>Observações gerais:</b><p>${escapeHtml(r.generalNotes||"Nenhuma")}</p></div><h2>Registros da inspeção</h2>${rows}<div class="card"><p>Responsável pela ronda: ${escapeHtml(r.responsible)}</p><br><p>Assinatura: __________________________________________</p></div>`;show("reportView")}
+async function exportBackup(){let a=await allRounds();let blob=new Blob([JSON.stringify({app:"Rondas Hospitalares",version:1,rounds:a},null,2)],{type:"application/json"});downloadBlob(blob,"backup-rondas-hospitalares.json")}
+function downloadBlob(blob,name){let u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+async function importBackup(ev){let f=ev.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data.rounds))throw Error("Arquivo inválido");for(let r of data.rounds)await putRound(r);alert(data.rounds.length+" ronda(s) importada(s).");renderHistory()}catch(e){alert("Não foi possível importar. Verifique se o arquivo é um backup válido.")}ev.target.value=""}
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+renderSummary();
+</script>
+</body></html>
