@@ -1,4 +1,4 @@
-# Rondas Hospitalares — versão 1.0
+# Rondas Hospitalares — versão 2.0
 
 ## Conteúdo
 - `index.html`: aplicação completa.
@@ -23,9 +23,17 @@ A abertura direta do arquivo HTML permite testar a interface, mas não habilita 
 - Não fotografe pacientes, prontuários, telas com dados pessoais ou outras informações sensíveis.
 - Esta versão é um protótipo funcional inicial, não integrado ao sistema oficial de OS da empresa.
 
-## Observações da versão 1
+## Observações da versão 2
+- Campos Setor e Nome da área removidos.
+- Itens Forro, Limpeza em geral e Higienização do frigobar excluídos (rondas antigas ainda os mostram no relatório).
+- Segurança passou a ser ENGESEG; Jardinagem passou a ser JARDINAGEM.
+- Relatório com campos de assinatura: Hotelaria, Manutenção, Engenharia e Supervisão ADM.
+- Sete novos itens estruturais: Placas de identificação, Geladeira, Lixeiras, Acrílicos, Armários, Filtro de água e Abrigo de resíduos.
+- Encaminhamentos: Manutenção, Engenharia Hospitalar, Engenharia Clínica, Marketing, Mapeamento de processo incorreto e Hotelaria.
 - Rondas estruturais e de serviços são independentes.
-- As 12 unidades estão cadastradas na ordem solicitada.
-- Setor: Assistencial ou Administrativo; nome da área é campo livre.
-- Prestadores e critérios seguem o checklist fornecido, com opções configuráveis.
 - A OS é registrada manualmente; a aplicação não abre OS no sistema corporativo.
+
+## Como atualizar a versão 1
+1. Exporte um backup em Histórico > Backup e restauração.
+2. Substitua os arquivos no MESMO endereço/pasta, para manter os registros.
+3. Feche todas as abas e o aplicativo e abra novamente (pode ser preciso recarregar duas vezes).
