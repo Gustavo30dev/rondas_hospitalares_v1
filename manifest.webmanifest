@@ -5,5 +5,31 @@
   "display": "standalone",
   "background_color": "#f3f6f9",
   "theme_color": "#123b5d",
-  "description": "Aplicação local para inspeções e rondas hospitalares."
+  "description": "Aplicação local para inspeções e rondas hospitalares.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
